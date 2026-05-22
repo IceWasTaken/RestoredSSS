@@ -1,17 +1,18 @@
 {
     "targets": [
-        "swap"
+        "swap",
+        "final"
     ],
     "passes": [
         {
-            "name": "sss:antialias",
-            "intarget": "minecraft:main",
+            "name": "sss:outline",
+            "intarget": "final",
             "outtarget": "swap"
         },
         {
             "name": "blit",
             "intarget": "swap",
-            "outtarget": "minecraft:main"
+            "outtarget": "final"
         }
     ]
 }

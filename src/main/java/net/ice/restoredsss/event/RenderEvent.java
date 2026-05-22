@@ -7,13 +7,13 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 
-@EventBusSubscriber(modid = RestoredSSS.MODID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = RestoredSSS.MODID)
 public class RenderEvent {
 
     @SubscribeEvent
     public static void onRender(ClientTickEvent.Post event) {
-        if(Minecraft.getInstance().gameRenderer.currentEffect() == null && SuperSecretSettingsScreen.shaderLocation != null) {
-            Minecraft.getInstance().gameRenderer.loadEffect(SuperSecretSettingsScreen.shaderLocation);
+        if(Minecraft.getInstance().gameRenderer.currentPostEffect() == null && SuperSecretSettingsScreen.shaderLocation != null) {
+            Minecraft.getInstance().gameRenderer.setPostEffect(SuperSecretSettingsScreen.shaderLocation);
         }
 
 

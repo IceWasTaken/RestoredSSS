@@ -1,13 +1,23 @@
-#version 120
+#version 330
 
 uniform sampler2D DiffuseSampler;
 
-varying vec2 texCoord;
-varying vec2 oneTexel;
+in vec2 texCoord;
 
-uniform float LumaRamp;
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+};
+
+layout(std140) uniform WatercolorConfig {
+    float LumaRamp;
+};
+
+out vec4 fragColor;
 
 void main(){
+    vec2 oneTexel = 1.0 / InSize;
+
     vec4 center = texture2D(DiffuseSampler, texCoord);
     vec4 up     = texture2D(DiffuseSampler, texCoord + vec2(        0.0, -oneTexel.y));
     vec4 up2    = texture2D(DiffuseSampler, texCoord + vec2(        0.0, -oneTexel.y) * 2.0);
@@ -37,5 +47,5 @@ void main(){
     float sum = uDiff + dDiff + lDiff + rDiff + u2Diff + d2Diff + l2Diff + r2Diff + ulDiff + urDiff + blDiff + brDiff;
     float sumLuma = clamp(sum, 0.0, 1.0);
 
-    gl_FragColor = vec4(sumLuma, sumLuma, sumLuma, 1.0);
+    fragColor = vec4(sumLuma, sumLuma, sumLuma, 1.0);
 }

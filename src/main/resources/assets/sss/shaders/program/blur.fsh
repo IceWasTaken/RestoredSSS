@@ -1,16 +1,24 @@
-#version 120
+#version 330
 
 uniform sampler2D DiffuseSampler;
 
-varying vec2 texCoord;
-varying vec2 oneTexel;
+in vec2 texCoord;
 
-uniform vec2 InSize;
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+};
 
-uniform vec2 BlurDir;
-uniform float Radius;
+layout(std140) uniform BlurConfig {
+    vec2 BlurDir;
+    float Radius;
+};
+
+out vec4 fragColor;
 
 void main() {
+    vec2 oneTexel = 1.0 / InSize;
+
     vec4 blurred = vec4(0.0);
     float totalStrength = 0.0;
     float totalAlpha = 0.0;
@@ -27,5 +35,5 @@ void main() {
         totalStrength = totalStrength + strength;
         blurred = blurred + texSample;
     }
-    gl_FragColor = vec4(blurred.rgb / (Radius * 2.0 + 1.0), totalAlpha);
+    fragColor = vec4(blurred.rgb / (Radius * 2.0 + 1.0), totalAlpha);
 }

@@ -1,14 +1,21 @@
+#version 330
 #extension GL_EXT_gpu_shader4 : enable
 
 uniform sampler2D DiffuseSampler;
-uniform vec2 OutSize;
 
-uniform float VxOffset;
-uniform float SpanMax;
-uniform float ReduceMul;
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+};
 
-varying vec2 texCoord;
-varying vec4 posPos;
+layout(std140) uniform FXAAConfig {
+    float VxOffset;
+    float SpanMax;
+    float SubPixelShift;
+    float ReduceMul;
+};
+
+in vec2 texCoord;
 
 #define FxaaTex(t, p) texture2D(t, p)
 
@@ -22,6 +29,9 @@ varying vec4 posPos;
     #define OffsetVec(a, b) vec2(a, b)
     #define FxaaTexOff(t, p, o, r) texture2D(t, p + o * r)
 #endif
+
+out vec4 fragColor;
+
 
 vec3 FxaaPixelShader(
   vec4 posPos,   // Output of FxaaVertexShader interpolated across screen.
@@ -79,6 +89,11 @@ vec3 FxaaPixelShader(
 }
 
 void main() {
+    vec4 posPos;
+
+    posPos.xy = texCoord.xy;
+    posPos.zw = texCoord.xy - (1.0/OutSize * vec2(0.5 + SubPixelShift));
+
     vec4 baseTexel = texture2D(DiffuseSampler, posPos.xy);
-    gl_FragColor = vec4(FxaaPixelShader(posPos, DiffuseSampler, 1.0 / OutSize), 1.0);
+    fragColor = vec4(FxaaPixelShader(posPos, DiffuseSampler, 1.0 / OutSize), 1.0);
 }

@@ -1,0 +1,147 @@
+{
+    "targets": {
+        "swap": {}
+    },
+    "passes": [
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "sss:program/color_convolve",
+            "inputs": [
+                {
+                    "target": "minecraft:main",
+                    "sampler_name": "Diffuse"
+                }
+            ],
+            "output": "swap",
+            "uniforms": {
+                "ConvolveConfig": [
+                    {
+                        "name": "Saturation",
+                        "type": "float",
+                        "value": 1.8
+                    },
+                    {
+                        "name": "Gray",
+                        "type": "vec3",
+                        "value": [
+                            0.3,
+                            0.58,
+                            0.11
+                        ]
+                    },
+                    {
+                        "name": "RedMatrix",
+                        "type": "vec3",
+                        "value": [
+                            0,
+                            0,
+                            0
+                        ]
+                    },
+                    {
+                        "name": "GreenMatrix",
+                        "type": "vec3",
+                        "value": [
+                            0.3,
+                            0.59,
+                            0.11
+                        ]
+                    },
+                    {
+                        "name": "BlueMatrix",
+                        "type": "vec3",
+                        "value": [
+                            0,
+                            0,
+                            0
+                        ]
+                    },
+                    {
+                        "name": "Offset",
+                        "type": "vec3",
+                        "value": [
+                            0,
+                            0,
+                            0
+                        ]
+                    },
+                    {
+                        "name": "ColorScale",
+                        "type": "vec3",
+                        "value": [
+                            1,
+                            1,
+                            1
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "sss:program/bits",
+            "inputs": [
+                {
+                    "target": "swap",
+                    "sampler_name": "In"
+                }
+            ],
+            "output": "minecraft:main",
+            "uniforms": {
+                "BitsConfig": [
+                    {
+                        "name": "Resolution",
+                        "type": "float",
+                        "value": 4
+                    },
+                    {
+                        "name": "Saturation",
+                        "type": "float",
+                        "value": 1.5
+                    },
+                    {
+                        "name": "MosaicSize",
+                        "type": "float",
+                        "value": 8
+                    }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "sss:program/scan_pincushion",
+            "inputs": [
+                {
+                    "target": "minecraft:main",
+                    "sampler_name": "Diffuse"
+                }
+            ],
+            "output": "swap"
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "minecraft:post/blit",
+            "inputs": [
+                {
+                    "target": "swap",
+                    "sampler_name": "In"
+                }
+            ],
+            "output": "minecraft:main",
+            "uniforms": {
+                "BlitConfig": [
+                    {
+                        "name": "ColorModulate",
+                        "type": "vec4",
+                        "value": [
+                            1,
+                            1,
+                            1,
+                            1
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

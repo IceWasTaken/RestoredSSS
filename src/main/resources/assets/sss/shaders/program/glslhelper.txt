@@ -1,0 +1,77 @@
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+};
+
+layout(std140) uniform BlitConfig {
+    vec4 ColorModulate;
+};
+
+
+vec2 oneTexel = 1.0 / InSize;
+#moj_import <minecraft:globals.glsl>
+#moj_import <minecraft:projection.glsl>
+
+in vec3 Position;
+in vec2 texCoord;
+
+out vec4 fragColor;
+
+"targets": {
+        "swap": {}
+    },
+
+{
+			"vertex_shader": "minecraft:core/screenquad",
+			"fragment_shader": "minecraft:post/blit",
+			"inputs": [
+				{
+					"target": "swap",
+					"sampler_name": "In"
+				}
+			],
+			"output": "minecraft:main",
+			"uniforms": {
+				"BlitConfig": [
+					{
+						"name": "ColorModulate",
+						"type": "vec4",
+						"value": [
+							1,
+							1,
+							1,
+							1
+						]
+					}
+				]
+			}
+		}
+
+{
+      "vertex_shader": "minecraft:core/screenquad",
+      "fragment_shader": "",
+      "inputs": [
+        {
+          "target": "",
+          "sampler_name": ""
+        }
+      ],
+      "output": ""
+    }
+
+
+{
+  "passes": [
+    {
+      "vertex_shader": "",
+      "fragment_shader": "",
+      "inputs": [
+        {
+          "target": "",
+          "sampler_name": ""
+        }
+      ],
+      "output": ""
+    }
+  ]
+}

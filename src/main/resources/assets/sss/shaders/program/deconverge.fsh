@@ -1,28 +1,39 @@
-#version 120
+#version 330
 
-uniform sampler2D DiffuseSampler;
+uniform sampler2D InSampler;
 
-varying vec2 texCoord;
-varying vec2 oneTexel;
+in vec2 texCoord;
 
-uniform vec2 InSize;
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+};
 
-uniform vec3 ConvergeX = vec3(-1.0,  0.0, 0.5);
-uniform vec3 ConvergeY = vec3( 0.0, -1.0, 0.5);
-uniform vec3 RadialConvergeX = vec3(1.0, 1.0, 1.0);
-uniform vec3 RadialConvergeY = vec3(1.0, 1.0, 1.0);
+layout(std140) uniform ConvergeConfig {
+    vec3 ConvergeX;
+    vec3 ConvergeY;
+};
+
+layout(std140) uniform RadialConvergeConfig {
+    vec3 RadialConvergeX;
+    vec3 RadialConvergeY;
+};
+
+out vec4 fragColor;
 
 void main() {
+    vec2 oneTexel = 1.0 / InSize;
+
     vec3 CoordX = texCoord.x * RadialConvergeX;
     vec3 CoordY = texCoord.y * RadialConvergeY;
 
     CoordX += ConvergeX * oneTexel.x - (RadialConvergeX - 1.0) * 0.5;
     CoordY += ConvergeY * oneTexel.y - (RadialConvergeY - 1.0) * 0.5;
 
-    float RedValue   = texture2D(DiffuseSampler, vec2(CoordX.x, CoordY.x)).r;
-    float GreenValue = texture2D(DiffuseSampler, vec2(CoordX.y, CoordY.y)).g;
-    float BlueValue  = texture2D(DiffuseSampler, vec2(CoordX.z, CoordY.z)).b;
-    float AlphaValue  = texture2D(DiffuseSampler, texCoord).a;
+    float RedValue   = texture2D(InSampler, vec2(CoordX.x, CoordY.x)).r;
+    float GreenValue = texture2D(InSampler, vec2(CoordX.y, CoordY.y)).g;
+    float BlueValue  = texture2D(InSampler, vec2(CoordX.z, CoordY.z)).b;
+    float AlphaValue  = texture2D(InSampler, texCoord).a;
 
-    gl_FragColor = vec4(RedValue, GreenValue, BlueValue, 1.0);
+    fragColor = vec4(RedValue, GreenValue, BlueValue, 1.0);
 }

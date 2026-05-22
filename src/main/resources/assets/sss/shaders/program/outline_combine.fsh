@@ -1,13 +1,21 @@
-#version 120
+#version 330
 
 uniform sampler2D DiffuseSampler;
 uniform sampler2D OutlineSampler;
 
-varying vec2 texCoord;
-varying vec2 oneTexel;
+in vec2 texCoord;
+
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+};
+
+out vec4 fragColor;
 
 void main(){
+    vec2 oneTexel = 1.0 / InSize;
+
     vec4 diffuseTexel = texture2D(DiffuseSampler, texCoord);
     vec4 outlineTexel = texture2D(OutlineSampler, texCoord);
-    gl_FragColor = vec4(diffuseTexel.rgb + diffuseTexel.rgb * outlineTexel.rgb * vec3(0.75), 1.0);
+    fragColor = vec4(diffuseTexel.rgb + diffuseTexel.rgb * outlineTexel.rgb * vec3(0.75), 1.0);
 }

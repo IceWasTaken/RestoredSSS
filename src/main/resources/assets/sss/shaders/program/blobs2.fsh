@@ -1,13 +1,23 @@
-#version 120
+#version 330
 
 uniform sampler2D DiffuseSampler;
 
-varying vec2 texCoord;
-varying vec2 oneTexel;
+in vec2 texCoord;
 
-uniform float Radius;
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+};
+
+layout(std140) uniform BlobsConfig {
+    float Radius;
+};
+
+out vec4 fragColor;
 
 void main(){
+    vec2 oneTexel = 1.0 / InSize;
+
     vec4 c  = texture2D(DiffuseSampler, texCoord);
     vec4 maxVal = c;
     for(float u = 0.0; u <= Radius; u += 1.0) {
@@ -26,5 +36,5 @@ void main(){
         }
     }
 
-    gl_FragColor = vec4(maxVal.rgb, 1.0);
+    fragColor = vec4(maxVal.rgb, 1.0);
 }

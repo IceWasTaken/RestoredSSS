@@ -1,11 +1,16 @@
-#version 120
+#version 330
 
 uniform sampler2D DiffuseSampler;
 uniform sampler2D DitherSampler;
 
-varying vec2 texCoord;
+in vec2 texCoord;
 
-uniform vec2 InSize;
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+};
+
+out vec4 fragColor;
 
 void main() {
     vec2 halfSize = InSize * 0.5;
@@ -19,5 +24,5 @@ void main() {
     float r = float(int(col.r*8.0))/8.0;
     float g = float(int(col.g*8.0))/8.0;
     float b = float(int(col.b*4.0))/4.0;
-    gl_FragColor = vec4(r, g, b, 1.0);
+    fragColor = vec4(r, g, b, 1.0);
 }

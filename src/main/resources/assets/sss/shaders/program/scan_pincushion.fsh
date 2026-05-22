@@ -1,11 +1,13 @@
-#version 120
+#version 330
 
 uniform sampler2D DiffuseSampler;
 
-varying vec2 texCoord;
-varying vec2 oneTexel;
+in vec2 texCoord;
 
-uniform vec2 InSize;
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+};
 
 const vec4 Zero = vec4(0.0);
 const vec4 Half = vec4(0.5);
@@ -24,7 +26,11 @@ const float ScanlineOffset = 0.0;
 const vec3 Floor = vec3(0.05, 0.05, 0.05);
 const vec3 Power = vec3(0.8, 0.8, 0.8);
 
+out vec4 fragColor;
+
 void main() {
+    vec2 oneTexel = 1.0 / InSize;
+
     vec4 InTexel = texture2D(DiffuseSampler, texCoord);
 
     vec2 PinUnitCoord = texCoord * Two.xy - One.xy;
@@ -60,5 +66,5 @@ void main() {
 
     ScanlineTexel.rgb = pow(ScanlineTexel.rgb, Power);
 
-    gl_FragColor = vec4(ScanlineTexel.rgb, 1.0);
+    fragColor = vec4(ScanlineTexel.rgb, 1.0);
 }

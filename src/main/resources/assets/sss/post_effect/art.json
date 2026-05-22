@@ -1,0 +1,144 @@
+{
+    "targets": {
+        "0": {},
+        "1": {}
+    },
+    "passes": [
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "sss:program/blobs2",
+            "inputs": [
+                {
+                    "target": "minecraft:main",
+                    "sampler_name": "Diffuse"
+                }
+            ],
+            "output": "0",
+            "uniforms": {
+                "BlobsConfig": [
+                    {
+                        "name": "Radius",
+                        "type": "float",
+                        "value": 7
+                    }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "sss:program/outline_watercolor",
+            "inputs": [
+                {
+                    "target": "0",
+                    "sampler_name": "Diffuse"
+                }
+            ],
+            "output": "minecraft:main",
+            "uniforms": {
+                "WatercolorConfig": [
+                    {
+                        "name": "LumaRamp",
+                        "type": "float",
+                        "value": 16.0
+                    }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "sss:program/blur",
+            "inputs": [
+                {
+                    "target": "minecraft:main",
+                    "sampler_name": "Diffuse"
+                }
+            ],
+            "output": "1",
+            "uniforms": {
+                "BlurConfig": [
+                    {
+                        "name": "BlurDir",
+                        "type": "vec2",
+                        "value": [
+                            0.8,
+                            0
+                        ]
+                    },
+                    {
+                        "name": "Radius",
+                        "type": "float",
+                        "value": 20
+                    }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "sss:program/blur",
+            "inputs": [
+                {
+                    "target": "1",
+                    "sampler_name": "Diffuse"
+                }
+            ],
+            "output": "minecraft:main",
+            "uniforms": {
+                "BlurConfig": [
+                    {
+                        "name": "BlurDir",
+                        "type": "vec2",
+                        "value": [
+                            0,
+                            0.8
+                        ]
+                    },
+                    {
+                        "name": "Radius",
+                        "type": "float",
+                        "value": 20
+                    }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "sss:program/outline_combine",
+            "inputs": [
+                {
+                    "target": "0",
+                    "sampler_name": "Diffuse"
+                },
+                {
+                    "target": "minecraft:main",
+                    "sampler_name": "Outline"
+                }
+            ],
+            "output": "1"
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "minecraft:post/blit",
+            "inputs": [
+                {
+                    "target": "1",
+                    "sampler_name": "In"
+                }
+            ],
+            "output": "minecraft:main",
+            "uniforms": {
+                "BlitConfig": [
+                    {
+                        "name": "ColorModulate",
+                        "type": "vec4",
+                        "value": [
+                            1,
+                            1,
+                            1,
+                            1
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

@@ -9,14 +9,14 @@ import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 //There's got to be a better way to do this without so many magic numbers, but for now I'm not changing it.
 public class SuperSecretSettingsScreen extends Screen {
 
     private static final int COLUMNS = 3;
 
-    public static ResourceLocation shaderLocation = null;
+    public static Identifier shaderLocation = null;
 
     private final Screen previousScreen;
 
@@ -33,17 +33,17 @@ public class SuperSecretSettingsScreen extends Screen {
 
         this.addRenderableWidget(new StringWidget(0, 10, this.width, 9, this.title, this.font));
 
-//        this.addRenderableWidget(new Button.Builder(Component.translatable("menu.editorTitle"), (button -> {
-//            getMinecraft().setScreen(new ShaderEditorScreen(this));
-//        })).bounds(width - 133, 5, 128, 20).build());
+        this.addRenderableWidget(new Button.Builder(Component.translatable("menu.editorTitle"), (button -> {
+            getMinecraft().setScreen(new ShaderEditorScreen(this));
+        })).bounds(width - 133, 5, 128, 20).build());
 
         this.addRenderableWidget(new Button.Builder(Component.translatable("menu.back"), (button -> {
             this.minecraft.setScreen(previousScreen);
         })).bounds(width - 197, height - 25, 192, 20).build());
 
         this.addRenderableWidget(new Button.Builder(Component.translatable("menu.shutdownEffects"), (button -> {
-            this.minecraft.gameRenderer.shutdownEffect();
-            this.minecraft.gameRenderer.checkEntityPostEffect(this.minecraft.cameraEntity);
+            this.minecraft.gameRenderer.clearPostEffect();
+            this.minecraft.gameRenderer.checkEntityPostEffect(this.minecraft.getCameraEntity());
             shaderLocation = null;
         })).bounds(width - 197, height - 50, 192, 20).build());
     }
@@ -51,8 +51,12 @@ public class SuperSecretSettingsScreen extends Screen {
     @Override
     protected void renderMenuBackground(GuiGraphics guiGraphics, int x, int y, int width, int height) {}
 
+
+
     @Override
-    protected void renderBlurredBackground(float p_330683_) {}
+    protected void renderBlurredBackground(GuiGraphics guiGraphics) {
+
+    }
 
     ///Based on {@link PauseScreen#createPauseMenu()}
     private void createScreen() {
@@ -92,15 +96,15 @@ public class SuperSecretSettingsScreen extends Screen {
 
     private void createShaderEntry(GridLayout.RowHelper rowHelper, String key) {
         rowHelper.addChild(Button.builder(Component.translatable("shader." + key), (button) -> {
-            this.minecraft.gameRenderer.shutdownEffect();
-            shaderLocation = ResourceLocation.fromNamespaceAndPath("sss", "shaders/" + key + ".json");
+            this.minecraft.gameRenderer.clearPostEffect();
+            shaderLocation = Identifier.fromNamespaceAndPath("sss",  key);
         }).build());
     }
 
     private void createShaderEntry(GridLayout.RowHelper rowHelper, String key, Component tooltip) {
         rowHelper.addChild(Button.builder(Component.translatable("shader." + key), (button) -> {
-            this.minecraft.gameRenderer.shutdownEffect();
-            shaderLocation = ResourceLocation.fromNamespaceAndPath("sss", "shaders/" + key + ".json");
+            this.minecraft.gameRenderer.clearPostEffect();
+            shaderLocation = Identifier.fromNamespaceAndPath("sss", key);
         }).tooltip(Tooltip.create(tooltip)).build());
     }
 }

@@ -1,0 +1,67 @@
+{
+    "targets": {
+        "swap": {}
+    },
+    "passes": [
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "sss:program/fxaa",
+            "inputs": [
+                {
+                    "target": "minecraft:main",
+                    "sampler_name": "Diffuse"
+                }
+            ],
+            "output": "swap",
+            "uniforms": {
+                "FXAAConfig": [
+                    {
+                        "name": "VxOffset",
+                        "type": "float",
+                        "value": 0.0
+                    },
+                    {
+                        "name": "SpanMax",
+                        "type": "float",
+                        "value": 8.0
+                    },
+                    {
+                        "name": "SubPixelShift",
+                        "type": "float",
+                        "value": 0.25
+                    },
+                    {
+                        "name": "ReduceMul",
+                        "type": "float",
+                        "value": 0.125
+                    }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "minecraft:post/blit",
+            "inputs": [
+                {
+                    "target": "swap",
+                    "sampler_name": "In"
+                }
+            ],
+            "output": "minecraft:main",
+            "uniforms": {
+                "BlitConfig": [
+                    {
+                        "name": "ColorModulate",
+                        "type": "vec4",
+                        "value": [
+                            1,
+                            1,
+                            1,
+                            1
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

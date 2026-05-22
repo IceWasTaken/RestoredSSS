@@ -1,14 +1,18 @@
-#version 120
+#version 330
 
-uniform sampler2D DiffuseSampler;
+uniform sampler2D InSampler;
 
-varying vec2 texCoord;
+in vec2 texCoord;
 
-uniform float InverseAmount;
+layout(std140) uniform InvertConfig {
+    float InverseAmount;
+};
+
+out vec4 fragColor;
 
 void main(){
-    vec4 diffuseColor = texture2D(DiffuseSampler, texCoord);
+    vec4 diffuseColor = texture(InSampler, texCoord);
     vec4 invertColor = 1.0 - diffuseColor;
     vec4 outColor = mix(diffuseColor, invertColor, InverseAmount);
-    gl_FragColor = vec4(outColor.rgb, 1.0);
+    fragColor = vec4(outColor.rgb, 1.0);
 }

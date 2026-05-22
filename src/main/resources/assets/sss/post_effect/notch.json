@@ -1,0 +1,50 @@
+{
+    "targets": {
+        "swap": {}
+    },
+    "passes": [
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "sss:program/notch",
+            "inputs": [
+                {
+                    "target": "minecraft:main",
+                    "sampler_name": "Diffuse"
+                },
+                {
+                    "location": "dither",
+                    "sampler_name": "Dither",
+                    "width": 4,
+                    "height": 4,
+                    "bilinear": false
+                }
+            ],
+            "output": "swap"
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "minecraft:post/blit",
+            "inputs": [
+                {
+                    "target": "swap",
+                    "sampler_name": "In"
+                }
+            ],
+            "output": "minecraft:main",
+            "uniforms": {
+                "BlitConfig": [
+                    {
+                        "name": "ColorModulate",
+                        "type": "vec4",
+                        "value": [
+                            1,
+                            1,
+                            1,
+                            1
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

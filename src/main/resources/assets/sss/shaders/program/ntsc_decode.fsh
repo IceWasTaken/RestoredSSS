@@ -1,12 +1,14 @@
-#version 120
+#version 330
 
 uniform sampler2D DiffuseSampler;
 uniform sampler2D BaseSampler;
 
-varying vec2 texCoord;
-varying vec2 oneTexel;
+in vec2 texCoord;
 
-uniform vec2 InSize;
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+};
 
 const vec4 Zero = vec4(0.0);
 const vec4 One = vec4(1.0);
@@ -34,7 +36,12 @@ const float Pi2Length = Pi2 / 83.0;
 const vec4 NotchOffset = vec4(0.0, 1.0, 2.0, 3.0);
 const vec4 W = vec4(Pi2 * CCFrequency * ScanTime);
 
+out vec4 fragColor;
+
+
 void main() {
+    vec2 oneTexel = 1.0 / InSize;
+
     vec4 YAccum = Zero;
     vec4 IAccum = Zero;
     vec4 QAccum = Zero;
@@ -128,5 +135,5 @@ void main() {
     vec3 YIQ = vec3(Y, I, Q);
     vec3 OutRGB = vec3(dot(YIQ, YIQ2R), dot(YIQ, YIQ2G), dot(YIQ, YIQ2B));
 
-    gl_FragColor = vec4(OutRGB, 1.0);
+    fragColor = vec4(OutRGB, 1.0);
 }

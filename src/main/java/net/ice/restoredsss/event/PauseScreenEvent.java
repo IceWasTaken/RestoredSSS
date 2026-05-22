@@ -10,7 +10,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.ScreenEvent;
 
-@EventBusSubscriber(modid = RestoredSSS.MODID, bus = EventBusSubscriber.Bus.GAME)
+@EventBusSubscriber(modid = RestoredSSS.MODID)
 public class PauseScreenEvent {
 
     @SubscribeEvent

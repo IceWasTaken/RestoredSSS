@@ -1,22 +1,30 @@
-#version 120
+#version 330
 
 uniform sampler2D DiffuseSampler;
 
-varying vec2 texCoord;
-varying vec2 oneTexel;
+in vec2 texCoord;
 
-uniform vec2 InSize;
+layout(std140) uniform SamplerInfo {
+    vec2 OutSize;
+    vec2 InSize;
+};
 
-uniform vec3 Gray = vec3(0.3, 0.59, 0.11);
-uniform vec3 RedMatrix   = vec3(1.0, 0.0, 0.0);
-uniform vec3 GreenMatrix = vec3(0.0, 1.0, 0.0);
-uniform vec3 BlueMatrix  = vec3(0.0, 0.0, 1.0);
-uniform vec3 Offset = vec3(0.0, 0.0, 0.0);
-uniform vec3 ColorScale = vec3(1.0, 1.0, 1.0);
-uniform float Saturation = 1.8;
+layout(std140) uniform ConvolveConfig {
+    float Saturation;
+    vec3 Gray;
+    vec3 RedMatrix;
+    vec3 GreenMatrix;
+    vec3 BlueMatrix;
+    vec3 Offset;
+    vec3 ColorScale;
+};
+
+out vec4 fragColor;
 
 void main() {
-    vec4 InTexel = texture2D(DiffuseSampler, texCoord);
+    vec2 oneTexel = 1.0 / InSize;
+
+    vec4 InTexel = texture(DiffuseSampler, texCoord);
 
     // Color Matrix
     float RedValue = dot(InTexel.rgb, RedMatrix);
@@ -32,5 +40,5 @@ void main() {
     vec3 Chroma = OutColor - Luma;
     OutColor = (Chroma * Saturation) + Luma;
 
-    gl_FragColor = vec4(OutColor, 1.0);
+    fragColor = vec4(OutColor, 1.0);
 }
